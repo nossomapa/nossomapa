@@ -1,0 +1,58 @@
+:root{--tinta:#0F3D3E;--fundo:#F3F6F6;--painel:#fff;--linha:#D5DEDE;--acento:#E4572E;--texto:#1B2B2C;--suave:#5E7274}
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--fundo)}
+button,input{font:inherit}
+button{cursor:pointer;border:1px solid var(--linha);background:#fff;color:var(--texto);border-radius:8px;padding:.5rem .8rem}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.primario{background:var(--tinta);border-color:var(--tinta);color:#fff;font-weight:600}
+.primario:disabled{opacity:.6;cursor:wait}
+.perigo{color:#A3260A}
+.app{height:100%;display:grid;grid-template-columns:7fr 3fr;grid-template-rows:auto 1fr}
+.topo{grid-column:1/-1;display:flex;gap:1rem;align-items:center;padding:.75rem 1rem;background:var(--tinta);color:#fff}
+.topo h1{font-size:1.15rem;margin:0;white-space:nowrap}
+.busca{flex:1;display:flex;gap:.5rem;max-width:720px}
+.busca input{flex:1;min-width:0;padding:.55rem .8rem;border:0;border-radius:8px}
+.busca .primario{background:var(--acento);border-color:var(--acento)}
+.mapa{height:100%;min-height:0}
+.lateral{background:var(--painel);border-left:1px solid var(--linha);overflow-y:auto;padding:1rem}
+.lateral h2{font-size:1rem;margin:.2rem 0 .6rem}
+.lateral section+section{margin-top:1.5rem}
+ul{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--linha);padding:.6rem 0}
+li.sel{background:#EAF2F2;margin:0 -.5rem;padding:.6rem .5rem;border-radius:8px}
+.item{display:flex;flex-direction:column;gap:.15rem;text-align:left;width:100%;border:0;background:none;padding:0}
+.item span{color:var(--suave);font-size:.88rem}
+.acoes{display:flex;gap:.5rem;margin-top:.5rem}
+li>.primario{margin-top:.6rem;width:100%}
+.vazio{color:var(--suave);font-size:.92rem}
+.erro{color:#A3260A;font-size:.92rem}
+.abrir{display:none}
+.pino{width:28px;height:28px;background:var(--tinta);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pino.previa{background:var(--acento)}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  .topo{flex-direction:column;align-items:stretch;gap:.5rem;padding:.6rem}
+  .topo h1{font-size:1rem}
+  .busca{max-width:none}
+  .lateral{position:fixed;left:0;right:0;bottom:0;top:6.5rem;z-index:1000;transform:translateY(100%);transition:transform .2s;border:0}
+  .lateral.aberta{transform:none}
+  .abrir{display:block;position:fixed;z-index:1100;bottom:calc(1rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:999px;padding:.7rem 1.2rem;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+}
+@media (prefers-reduced-motion:reduce){.lateral{transition:none}}
+.entrada{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;background:var(--fundo)}
+.entrada h1{color:var(--tinta);margin:0}
+.entrada .primario{padding:.8rem 1.6rem;font-size:1.05rem}
+.status{font-size:.85rem;white-space:nowrap;display:flex;align-items:center;gap:.4rem}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#6fd08c}
+.status.ocupado::before{background:#f0c040}.status.erro::before{background:#ff8a6b}
+.sair{padding:.4rem .7rem;font-size:.85rem}
+.banner{background:#FDECE6;border:1px solid #E9B7A5;border-radius:8px;padding:.7rem;margin-bottom:1rem;font-size:.92rem;display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}
+.campo{display:flex;flex-direction:column;gap:.6rem}
+.campo label{display:flex;flex-direction:column;gap:.3rem;font-size:.9rem;color:var(--suave)}
+.campo input,.filtro{padding:.6rem .7rem;border:1px solid var(--linha);border-radius:8px;width:100%;font-size:1rem}
+.filtro{margin-bottom:.4rem}
+.exportar{margin-top:1.2rem;width:100%}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(15,61,62,.3)}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:var(--tinta);color:#fff;font-weight:700}
+@media (max-width:760px){.status{display:none}.topo h1{display:inline-block}}
