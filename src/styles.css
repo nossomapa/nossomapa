@@ -56,3 +56,4 @@ li>.primario{margin-top:.6rem;width:100%}
 .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(15,61,62,.3)}
 .marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:var(--tinta);color:#fff;font-weight:700}
 @media (max-width:760px){.status{display:none}.topo h1{display:inline-block}}
+.cabecalho{width:100%;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:1rem;padding:.7rem .8rem;background:#EAF2F2;margin-bottom:.4rem}

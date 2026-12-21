@@ -14,6 +14,7 @@ export default function App() {
   const [filtro, setFiltro] = useState('');
   const [resultados, setResultados] = useState<Lugar[] | null>(null);
   const [escolhido, setEscolhido] = useState<Lugar | null>(null);
+  const [listaAberta, setListaAberta] = useState(false);
   const [nomeEdit, setNomeEdit] = useState('');
   const [novo, setNovo] = useState<Novo | null>(null);
   const [erro, setErro] = useState('');
@@ -49,7 +50,7 @@ export default function App() {
   async function pesquisar(e: FormEvent) {
     e.preventDefault();
     if (!termo.trim() || sinc === 'ocupado') return;
-    setErro(''); setEscolhido(null); setNovo(null); setPainel(true);
+    setErro(''); setEscolhido(null); setNovo(null); setPainel(true); setListaAberta(false);
     try { setResultados(await nominatim.pesquisar(termo.trim())); } catch (err) { tratar(err); setResultados(null); }
   }
 
@@ -59,7 +60,7 @@ export default function App() {
   }
 
   async function aoTocarMapa(latitude: number, longitude: number) {
-    setNovo({ latitude, longitude, nome: '', endereco: '', buscando: true }); setEscolhido(null); setResultados(null); setPainel(true);
+    setNovo({ latitude, longitude, nome: '', endereco: '', buscando: true }); setEscolhido(null); setResultados(null); setPainel(true); setListaAberta(false);
     try { const s = await reverso(latitude, longitude); setNovo((n) => n && { ...n, nome: n.nome || s.nome, endereco: s.endereco, buscando: false }); }
     catch { setNovo((n) => n && { ...n, buscando: false }); }
   }
@@ -96,6 +97,7 @@ export default function App() {
   const q = filtro.trim().toLowerCase();
   const lista = lugares.filter((l) => !q || `${l.nome} ${l.endereco}`.toLowerCase().includes(q));
   const previa = novo ?? escolhido;
+  const aberta = listaAberta || lugares.length === 0;
 
   return (
     <div className="app">
@@ -149,7 +151,10 @@ export default function App() {
           </section>
         )}
         <section>
-          <h2>Meus Lugares</h2>
+          <button className="cabecalho" aria-expanded={aberta} onClick={() => setListaAberta(!listaAberta)}>
+            <span>Meus Lugares ({lugares.length})</span><span aria-hidden="true">{aberta ? '▾' : '▸'}</span>
+          </button>
+          {aberta && (<>
           <input className="filtro" value={filtro} onChange={(e) => setFiltro(e.target.value)} placeholder="Filtrar por nome ou endereço" aria-label="Filtrar lugares" />
           {lugares.length === 0 && <p className="vazio">Pesquise um lugar acima, ou toque e segure no mapa, para começar.</p>}
           <ul>
@@ -165,6 +170,7 @@ export default function App() {
             ))}
           </ul>
           <button className="exportar" onClick={exportar}>Exportar backup (JSON)</button>
+          </>)}
         </section>
       </aside>
     </div>
