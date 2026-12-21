@@ -14,6 +14,7 @@ export default function App() {
   const [filtro, setFiltro] = useState('');
   const [resultados, setResultados] = useState<Lugar[] | null>(null);
   const [escolhido, setEscolhido] = useState<Lugar | null>(null);
+  const [nomeEdit, setNomeEdit] = useState('');
   const [novo, setNovo] = useState<Novo | null>(null);
   const [erro, setErro] = useState('');
   const [foco, setFoco] = useState<{ id: string } | null>(null);
@@ -73,6 +74,11 @@ export default function App() {
 
   function excluir(l: Lugar) { if (window.confirm(`Excluir "${l.nome}" dos seus lugares?`)) persistir(lugares.filter((x) => x.id !== l.id)); }
 
+  function renomear(l: Lugar) {
+    const nome = window.prompt('Novo nome do lugar:', l.nome)?.trim();
+    if (nome && nome !== l.nome) persistir(lugares.map((x) => (x.id === l.id ? { ...x, nome } : x)));
+  }
+
   function exportar() {
     const blob = new Blob([JSON.stringify({ versao: 1, lugares }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'lugares-backup.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -129,9 +135,14 @@ export default function App() {
             <ul>
               {resultados.map((r) => (
                 <li key={r.id} className={escolhido?.id === r.id ? 'sel' : ''}>
-                  <button className="item" onClick={() => setEscolhido(r)}><strong>{r.nome}</strong><span>{r.endereco}</span></button>
+                  <button className="item" onClick={() => { setEscolhido(r); setNomeEdit(r.nome); }}><strong>{r.nome}</strong><span>{r.endereco}</span></button>
                   {escolhido?.id === r.id && (jaExiste(r) ? <p className="vazio">Este lugar já está nos seus lugares.</p>
-                    : <button className="primario" disabled={sinc === 'ocupado'} onClick={() => adicionar(r)}>Adicionar aos meus lugares</button>)}
+                    : <div className="campo">
+                        <label>Nome do lugar (você pode alterar)
+                          <input value={nomeEdit} onChange={(e) => setNomeEdit(e.target.value)} placeholder="Ex.: Padaria do seu Zé" />
+                        </label>
+                        <button className="primario" disabled={sinc === 'ocupado' || !nomeEdit.trim()} onClick={() => adicionar({ ...r, nome: nomeEdit.trim() })}>Adicionar aos meus lugares</button>
+                      </div>)}
                 </li>
               ))}
             </ul>
@@ -147,6 +158,7 @@ export default function App() {
                 <div className="item"><strong>{l.nome}</strong><span>{l.endereco}</span></div>
                 <div className="acoes">
                   <button onClick={() => { setFoco({ id: l.id }); setPainel(false); }}>Localizar no mapa</button>
+                  <button disabled={sinc === 'ocupado'} onClick={() => renomear(l)}>Renomear</button>
                   <button className="perigo" disabled={sinc === 'ocupado'} onClick={() => excluir(l)}>Excluir</button>
                 </div>
               </li>
